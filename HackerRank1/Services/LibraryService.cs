@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,7 +16,7 @@ namespace LibraryService.WebAPI.Services
             _libraryContext = libraryContext;
         }
 
-        public async Task<IEnumerable<Library>> Get(int[] ids)
+        public async Task<IEnumerable<Library>> Get(int[]? ids)
         {
             var projects = _libraryContext.Libraries.AsQueryable();
 
@@ -29,7 +29,6 @@ namespace LibraryService.WebAPI.Services
         public async Task<Library> Add(Library library)
         {
             await _libraryContext.Libraries.AddAsync(library);
-
             await _libraryContext.SaveChangesAsync();
             return library;
         }
@@ -54,14 +53,15 @@ namespace LibraryService.WebAPI.Services
 
         public async Task<bool> Delete(Library library)
         {
-            // Complete the implementation
-            throw new NotImplementedException();
+            _libraryContext.Libraries.Remove(library);
+            var result = await _libraryContext.SaveChangesAsync();
+            return result > 0;
         }
     }
 
     public interface ILibrariesService
     {
-        Task<IEnumerable<Library>> Get(int[] ids);
+        Task<IEnumerable<Library>> Get(int[]? ids);
 
         Task<Library> Add(Library library);
 
