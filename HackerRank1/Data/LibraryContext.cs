@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using LibraryService.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryService.WebAPI.Data
@@ -9,30 +9,7 @@ namespace LibraryService.WebAPI.Data
             : base(options)
         { }
 
-        public DbSet<Library> Libraries { get; set; }
-        public DbSet<Book> Books { get; set; }
-    }
-
-    public class Book
-    {
-        [Key]
-        public int Id { get; set; }
-
-        public string Name { get; set; }
-
-        public string Category { get; set; }
-
-        public int LibraryId { get; set; }
-        public virtual Library Library { get; set; }
-    }
-
-    public class Library
-    {
-        [Key]
-        public int Id { get; set; }
-
-        public string Name { get; set; }
-
-        public string Location { get; set; }
+        public DbSet<LibraryService.Domain.Entities.Library> Libraries { get; set; }
+        public DbSet<LibraryService.Domain.Entities.Book> Books { get; set; }
     }
 }

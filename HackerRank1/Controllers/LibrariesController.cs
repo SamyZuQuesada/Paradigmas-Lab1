@@ -1,10 +1,8 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using LibraryService.WebAPI.Data;
-using LibraryService.WebAPI.Services;
-using System;
-using Microsoft.AspNetCore.Authorization;
+using LibraryService.Application.Interfaces;
+using LibraryService.Domain.Entities;
 
 namespace LibraryService.WebAPI.Controllers
 {
@@ -36,14 +34,14 @@ namespace LibraryService.WebAPI.Controllers
         }
 
         [HttpPost]        
-        public async Task<IActionResult> Add(Library l)
+        public async Task<IActionResult> Add([FromBody] Library l)
         {
             await _librariesService.Add(l);
             return Ok(l);
         }
 
         [HttpPut("{libraryId}")]
-        public async Task<IActionResult> Update(int libraryId, Library library)
+        public async Task<IActionResult> Update(int libraryId, [FromBody] Library library)
         {
             var existingLibrary = (await _librariesService.Get(new[] { libraryId })).FirstOrDefault();
             if (existingLibrary == null)
@@ -53,6 +51,15 @@ namespace LibraryService.WebAPI.Controllers
             return NoContent();
         }
 
-        // Implement the DELETE method below
+        [HttpDelete("{libraryId}")]
+        public async Task<IActionResult> Delete(int libraryId)
+        {
+            var existingLibrary = (await _librariesService.Get(new[] { libraryId })).FirstOrDefault();
+            if (existingLibrary == null)
+                return NotFound();
+
+            await _librariesService.Delete(existingLibrary);
+            return NoContent();
+        }
     }
 }
