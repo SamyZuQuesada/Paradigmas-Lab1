@@ -1,8 +1,8 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using LibraryService.WebAPI.Data;
-using LibraryService.WebAPI.Services;
+using LibraryService.Application.Interfaces;
+using LibraryService.Domain.Entities;
 
 namespace LibraryService.WebAPI.Controllers
 {
