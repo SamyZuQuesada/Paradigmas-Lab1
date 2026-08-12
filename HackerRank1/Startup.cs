@@ -41,7 +41,9 @@ namespace LibraryService.WebAPI
                                 };
 
             services.AddSingleton(jwtSettings);
-            services.AddScoped<IAuthenticationService, AuthenticationService>();
+            services.AddScoped<IAuthenticationService, LibraryService.Features.Auth.AuthFeatureService>();
+            services.AddTransient<ILibrariesService, LibraryService.Features.Libraries.LibrariesFeatureService>();
+            services.AddTransient<IBooksService, LibraryService.Features.Books.BooksFeatureService>();
 
             var authBuilder = services.AddAuthentication(options =>
             {
@@ -73,9 +75,6 @@ namespace LibraryService.WebAPI
                 .WithOrigins("http://localhost:5173")
                 .AllowAnyHeader()
                 .AllowAnyMethod()));
-
-            services.AddTransient<ILibrariesService, LibrariesService>();
-            services.AddTransient<IBooksService, BooksService>();
 
             services.AddDbContext<LibraryContext>(options =>
             {
